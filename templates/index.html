@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Translator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <!-- Globe / translation icon -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          Translator
+        </div>
+        <button id="clear-btn" class="clear-btn" title="Clear all translations">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14H6L5 6"/>
+            <path d="M10 11v6"/>
+            <path d="M14 11v6"/>
+            <path d="M9 6V4h6v2"/>
+          </svg>
+          Clear
+        </button>
+      </div>
+    </header>
+
+    <!-- Language selector bar -->
+    <div class="lang-bar">
+      <span class="lang-bar-label">Translate to:</span>
+      <select id="lang-select" class="lang-select" aria-label="Target language">
+        <option value="" disabled selected>Loading languages…</option>
+      </select>
+    </div>
+
+    <!-- Chat area -->
+    <main id="chat-container" class="chat-container">
+      <div class="welcome">
+        <div class="welcome-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <h2>Welcome to Translator</h2>
+        <p>Choose a target language, then type or hold the mic button to speak.<br>Your words will be translated instantly.</p>
+      </div>
+    </main>
+
+    <!-- Footer: text input + PTT + status -->
+    <footer class="footer">
+      <div id="status" class="status idle">Ready</div>
+
+      <div class="input-row">
+        <!-- Text input -->
+        <input
+          id="text-input"
+          class="text-input"
+          type="text"
+          placeholder="Type something to translate…"
+          aria-label="Text to translate"
+          autocomplete="off"
+        />
+        <button id="send-btn" class="send-btn" title="Send text" aria-label="Send">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+
+        <!-- PTT button -->
+        <button
+          id="ptt-button"
+          class="ptt-button"
+          aria-label="Hold to speak"
+          aria-pressed="false"
+          title="Hold to speak"
+        >
+          <svg class="icon-mic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+          <svg class="icon-stop" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ptt-hint">Hold mic to speak · Press Enter or ↗ to send text</div>
+    </footer>
+
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
